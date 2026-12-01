@@ -1,6 +1,152 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-class DN{
-string ten;
-
+class Nguoi_Ban{
+	private:
+		string hoten;
+		int mathue;
+		string diachi;
+		public:
+			Nguoi_Ban();
+			void nhap();
+			void in();
+			friend class Hoa_Don;
+		};
+	Nguoi_Ban:: Nguoi_Ban(){
+		hoten = "";
+		mathue = 0;
+		diachi = "";
+	}
+void	Nguoi_Ban:: nhap(){
+		cout << "Nhap ten nguoi ban:"; cin >> hoten;
+		cout << "Ma so thue:"; cin >> mathue;
+		cout << "Nhap dia chi:"; cin >> diachi;
+	}
+void	Nguoi_Ban:: in(){
+		cout << "Ten nguoi ban:" << hoten<< endl;
+		cout << "Ma so thue:" << mathue<< endl;
+		cout << "Dia chi ban hang:" << diachi<< endl;
+	}
+	class Khach_Hang{
+		private:
+		string ten;
+		int sdt;
+		string diachi;
+		public:
+			Khach_Hang();
+			void nhap();
+			void in();
+			friend class Hoa_Don;
+	};
+	Khach_Hang:: Khach_Hang(){
+		ten = "";
+		sdt = 0;
+		diachi = "";
+	}
+	void Khach_Hang:: nhap(){
+		cout << "Nhap ten khach hang:"; cin >> ten;
+		cout << "So dien thoai:"; cin >> sdt;
+		cout << "Nhap dia chi:"; cin >> diachi;
+	}
+void Khach_Hang:: in(){
+		cout << "Ten khach hang:" << ten<< endl;
+		cout << "So dien thoai:" << sdt<< endl;
+		cout << "Dia chi:" << diachi<< endl;
+	}
+	class Mat_Hang{
+	 private:
+	 	string tenmh;
+	 	int sl;
+	 	string dv;
+	 	double dongia;
+	 	public:
+	 		Mat_Hang();
+	 		void in();
+	 		void nhap();
+	 		friend class Hoa_Don;
+	};
+	Mat_Hang:: Mat_Hang(){
+		tenmh = "";
+		sl = 0;
+		dv = "";
+		dongia = 0;
+	}
+	void Mat_Hang:: nhap(){
+		cout << "Nhap ten mat hang tieu thu:"; cin >> tenmh;
+		cout << "So luong ghi:"; cin >> sl;
+		cout << "Don vi mat hang:"; cin >> dv;
+		cout << "Gia ban cua mat hang tieu thu:"; cin >> dongia;
+	}
+void Mat_Hang:: in(){
+		cout << "Ten mat hang tieu thu:" << tenmh << endl;
+		cout << "So luong:" <<sl<< endl;
+		cout << "Don vi tinh:" << dv<< endl;
+		cout << "Don gia:" << dongia<< endl;
+	}
+	class Hoa_Don{
+		Nguoi_Ban x;
+		Khach_Hang y;
+		int so_loai_hang;
+		Mat_Hang *a;
+		public:
+			Hoa_Don();
+	    	void nhap();
+	    	void in();
+	    	double tong_tien();
+	    	void sap_xep();
+	    	friend class Hoa_Don;
+	};
+	Hoa_Don:: Hoa_Don(){
+		a = NULL;
+		so_loai_hang = 0;
+	}
+	 void Hoa_Don:: nhap(){
+		cout << "Nhap thong tin nguoi ban:"; x.nhap();
+		cout << "Nhap thong tin nguoi mua:"; y.nhap();
+		cout << "Nhap so loai mat hang:"; cin >> so_loai_hang;
+		if(so_loai_hang > 0 && a != NULL){
+			a = new Mat_Hang[so_loai_hang];
+			for(int i = 0; i < so_loai_hang; i++){
+				a[i].nhap();
+			}
+		}
+		else{
+			a = NULL;
+		}
+	}
+	double Hoa_Don:: tong_tien(){
+		double tong = 0;
+		for(int i = 0; i < so_loai_hang; i++){
+			tong += a[i].sl * a[i].dongia;
+		}
+		return tong;
+	}
+	void Hoa_Don::in(){
+		cout << "Nguoi Ban:"<< endl; x.in();
+		cout << "Khach Hang:"<<endl; y.in();
+		cout << "Danh sach mat hang da mua:";
+		for(int i = 0; i < so_loai_hang; i++){
+			a[i].in();
+		}
+		cout << "Thanh tien:\n" << tong_tien() <<endl;
+	}
+	void Hoa_Don:: sap_xep(){
+		for (int i = 0; i < n - 1; ++i) {
+    for (int j = 0; j < n - 1 - i; ++j) {
+        if (a[j].tenmh > a[j + 1].tenmh) {
+            swap(a[j].tenmh, a[j + 1].tenmh);
+        }
+    }
 }
+	}
+	int main(){
+		Hoa_Don hd;
+		hd.nhap();
+		hd.in();
+		return 0;
+		
+	}
+	
+	
+	
+	
+	
