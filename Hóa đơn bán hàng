@@ -93,6 +93,7 @@ void Mat_Hang:: in(){
 	    	void in();
 	    	double tong_tien();
 	    	void sap_xep();
+	    	int timkiem();
 	    	friend class Hoa_Don;
 	};
 	Hoa_Don:: Hoa_Don(){
@@ -103,14 +104,14 @@ void Mat_Hang:: in(){
 		cout << "Nhap thong tin nguoi ban:"; x.nhap();
 		cout << "Nhap thong tin nguoi mua:"; y.nhap();
 		cout << "Nhap so loai mat hang:"; cin >> so_loai_hang;
-		if(so_loai_hang > 0 && a != NULL){
+		if(so_loai_hang > 0){
 			a = new Mat_Hang[so_loai_hang];
 			for(int i = 0; i < so_loai_hang; i++){
 				a[i].nhap();
 			}
 		}
 		else{
-			a = NULL;
+		delete[] a;
 		}
 	}
 	double Hoa_Don:: tong_tien(){
@@ -121,26 +122,27 @@ void Mat_Hang:: in(){
 		return tong;
 	}
 	void Hoa_Don::in(){
-		cout << "Nguoi Ban:"<< endl; x.in();
-		cout << "Khach Hang:"<<endl; y.in();
-		cout << "Danh sach mat hang da mua:";
+		cout << "Nguoi Ban:\n"; x.in();
+		cout << "Khach Hang:\n"; y.in();
+		cout << "Danh sach mat hang da mua:\n";
 		for(int i = 0; i < so_loai_hang; i++){
 			a[i].in();
 		}
 		cout << "Thanh tien:\n" << tong_tien() <<endl;
 	}
 	void Hoa_Don:: sap_xep(){
-		for (int i = 0; i < n - 1; ++i) {
-    for (int j = 0; j < n - 1 - i; ++j) {
+		for (int i = 0; i < so_loai_hang - 1; ++i) {
+    for (int j = 0; j < so_loai_hang - 1 - i; ++j) {
         if (a[j].tenmh > a[j + 1].tenmh) {
-            swap(a[j].tenmh, a[j + 1].tenmh);
+            swap(a[j], a[j + 1]);
         }
     }
 }
-	}
+	}		
 	int main(){
 		Hoa_Don hd;
 		hd.nhap();
+		hd.sap_xep();
 		hd.in();
 		return 0;
 		
